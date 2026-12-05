@@ -62,7 +62,7 @@ object ProjectInfo {
       "-Wconf:msg=discarded non-Unit value:s",
     )
 
-    val SbtGitHubPagesVersion = "0.21.0"
+    val SbtGitHubPagesVersion = "0.22.0"
 
     val CatsVersion       = "2.13.0"
     val CatsEffectVersion = "3.7.1"
