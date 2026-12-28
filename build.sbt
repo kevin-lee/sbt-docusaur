@@ -1,7 +1,7 @@
 import ProjectInfo.*
 
-ThisBuild / organization       := props.Org
-ThisBuild / scalaVersion       := props.ProjectScalaVersion
+ThisBuild / organization := props.Org
+ThisBuild / scalaVersion := props.ProjectScalaVersion
 ThisBuild / crossScalaVersions := props.CrossScalaVersions
 ThisBuild / developers := List(
   Developer(
@@ -35,7 +35,7 @@ lazy val root = (project in file("."))
     pluginCrossBuild / sbtVersion := {
       scalaBinaryVersion.value match {
         case "2.12" => props.Sbt1Version
-        case _      => props.Sbt2Version
+        case _ => props.Sbt2Version
       }
     },
     /* Unified `Def.uncached` (and friends) across sbt 1 and sbt 2.
@@ -54,7 +54,7 @@ lazy val root = (project in file("."))
     scriptedLaunchOpts := scriptedLaunchOpts.value ++ Seq("-Xmx1024M", "-Dplugin.version=" + version.value),
     scriptedBufferLog := false,
     /* } Scripted */
-    Compile / console / scalacOptions := scalacOptions.value diff List("-Ywarn-unused-import", "-Xfatal-warnings"),
+    Compile / console / scalacOptions := scalacOptions.value.diff(List("-Ywarn-unused-import", "-Xfatal-warnings")),
     Compile / compile / wartremoverErrors ++= commonWarts,
     Test / compile / wartremoverErrors ++= commonWarts,
 
